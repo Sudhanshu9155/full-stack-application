@@ -110,17 +110,16 @@ Frontend runs at: `http://localhost:5173`
 
 ## AWS EC2 Deployment Steps
 Detailed deployment instructions are available in:
-- [`DEPLOYMENT.md`](./DEPLOYMENT.md)
+- [`DEPLOYMENT.md`](./DEPLOYMENT.md) (PM2 + Nginx)
+- [`DEPLOYMENT_DOCKER_EC2.md`](./DEPLOYMENT_DOCKER_EC2.md) (Docker Compose)
 
 Quick summary:
 1. Launch EC2 Ubuntu instance
-2. Open inbound ports: `22`, `80`, `5000`
-3. Install Node.js, PM2, and Nginx
-4. Run backend with PM2
-5. Build frontend and serve via Nginx
+2. Open inbound ports: `22`, `4173`, `5000`
+3. Run with Docker Compose
 6. Verify:
    - Backend: `http://<EC2_PUBLIC_IP>:5000/api/message`
-   - Frontend: `http://<EC2_PUBLIC_IP>`
+   - Frontend: `http://<EC2_PUBLIC_IP>:4173`
 
 ## Deliverables
 ### Source Code

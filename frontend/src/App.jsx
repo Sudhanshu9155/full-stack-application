@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "http://localhost:5000";
+const rawBaseUrl = import.meta.env.VITE_API_BASE_URL || "http://localhost:5000";
+const API_BASE_URL = rawBaseUrl.replace(/\/$/, "");
 
 function App() {
   const [data, setData] = useState(null);
@@ -13,7 +14,8 @@ function App() {
         setLoading(true);
         setError("");
 
-        const response = await fetch(`${API_BASE_URL}/api/message`);
+        const endpoint = `${API_BASE_URL}/api/message`;
+        const response = await fetch(endpoint);
 
         if (!response.ok) {
           throw new Error(`Request failed with status ${response.status}`);
